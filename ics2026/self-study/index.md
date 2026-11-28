@@ -30,6 +30,8 @@
 
 ## 查阅资料
 
+- [信息框说明](0.1.html#信息框说明)
+
 - [命令行](linux.html)、[man](man.html)、[Git](git.html)
 - [如何阅读手册](1.7.html)
 - [NEMU ISA 接口](nemu-isa-api.html)
