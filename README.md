@@ -1,23 +1,26 @@
-# ICS2026 个人自学讲义
+# 计算机系统实验手册
 
-在线阅读：https://Shawney123.github.io/ics2026-guide/
+在线阅读：https://shawney123.github.io/ics-pa-gitbook/
 
-基于 NJU ICS2026 静态讲义，面向 Arch Linux 和个人自学。保留原教学内容及实验留白，调整源码获取顺序、ISA/clangd 环境和 Git 工作流，关闭课程作业跟踪与提交要求。
+从 PA0 到 PA4，按章节获取源码、实现功能并测试。
 
-- PA0：nemu、abstract-machine、fceux-am。
-- PA1 的 1.1 节：获取 am-kernels。
-- PA3 的 3.3 节：获取 nanos-lite、navy-apps。
+- PA0：`nemu`、`abstract-machine`、`fceux-am`。
+- 1.1 节：获取 `am-kernels`。
+- 3.3 节：获取 `nanos-lite` 和 `navy-apps`。
 
-原作者：Zihao Yu 及原讲义注明的贡献者。来源：https://github.com/NJU-ProjectN/ics-pa-gitbook 。讲义沿用 CC BY-NC-SA 3.0 中国大陆：https://creativecommons.org/licenses/by-nc-sa/3.0/cn/ 。保留全部原署名；2026-11-28 的自学改编范围见 `ics2026/self-study.html`。
+主工程：https://github.com/Shawney123/ics-pa
 
-## 本地预览与编辑
+## 编辑与预览
 
-在仓库根目录执行 `python -m http.server 8000`，打开 `/ics2026/self-study.html`。
-三个重写页面的源文档在 `ics2026/self-study/*.md`，其余章节直接保留改编后的静态 HTML。
+在仓库根目录执行 `python -m http.server 8000`，打开 `/ics2026/`。
+环境准备等重写页面的源文件在 `ics2026/self-study/*.md`，其余实验章节保留静态 HTML。
 编辑后执行 `python tools/update-self-study.py`，需要 python-markdown、python-lxml 和 Node.js。
-脚本更新页面导读、阶段操作说明和全站搜索索引；只影响 2026 版。
+脚本同步页面、导航和 Lunr 搜索索引。重复运行不会再次改变文件。
 
-## 发布
+Pages 使用 `main` 分支根目录，保留 `.nojekyll`。页面包含 `noindex,nofollow,noarchive`，公开访问仍然可用。
 
-GitHub Pages 使用 main 分支根目录，`.nojekyll` 保留现有 GitBook 静态资源。
-`git push origin main` 后由 GitHub Pages 重新部署。本仓库不含其它年份或实验答案。
+## 来源与许可
+
+原作者：Zihao Yu 及文中注明的贡献者。原始来源：https://github.com/NJU-ProjectN/ics-pa-gitbook 。
+讲义采用 CC BY-NC-SA 3.0 中国大陆许可：https://creativecommons.org/licenses/by-nc-sa/3.0/cn/ 。
+本仓库对准备流程、工程操作和页面编排作了调整，保留作者署名、许可、实验内容与练习。
