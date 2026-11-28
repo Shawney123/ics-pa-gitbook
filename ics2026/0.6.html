@@ -216,9 +216,12 @@ echo "$AM_HOME"
 <p>先在 NEMU 中试 <code>help</code>、<code>help si</code>、<code>q</code>。<code>./lab smoke</code> 只检查已提供的基础设施；默认 RV32 内置镜像可通过，不表示你已经完成 PA1 或 PA2。x86 内置程序会触发尚待完成的寄存器练习，不应为让烟测变绿而跳过练习。</p>
 <h2 id="vs-code-与-clangd">VS Code 与 clangd</h2>
 <p>安装 <code>clang</code> 包以及 VS Code clangd 扩展。完成 NEMU 配置后：</p>
-<pre><code class="language-bash">./lab clangd
+<pre><code class="language-bash">eval "$(./lab env)"
+make -C fceux-am ARCH=native rom
+./lab clangd
 ./lab clangd --check
 </code></pre>
+<p>FCEUX 的资源生成步骤会在 <code>nes/gen/roms.h</code> 中记录本地 ROM；没有 ROM 时也能生成空列表供源码解析，不会下载游戏。执行 FCEUX clean 后需重新生成。PA0 的 FCEUX 使用 native 编译参数，与所选客户 ISA 无关。</p>
 <p>编译数据库仅覆盖当前已获取的项目。每次切换 ISA、改变设备配置或获取新项目后重新生成，再在 VS Code 执行 <code>clangd: Restart language server</code>。LoongArch32r 客户机 ABI 不受 LLVM 支持时使用 <code>./lab clangd --host-only</code>；不要用别的架构头文件伪装它。</p>
 <h2 id="用-git-记录自己的实验">用 Git 记录自己的实验</h2>
 <p>先阅读 <a href="git.html">Git 入门</a>，再配置本仓库的提交身份：</p>
@@ -232,6 +235,7 @@ git add nemu abstract-machine fceux-am
 git diff --cached --stat
 git commit -m "Import PA0 project baselines"
 </code></pre>
+<p>刚初始化时，这三个目录会显示数百个未跟踪文件。这些是待保存的框架源码，不是编译缓存；不要为了清空列表把源码目录加入 <code>.gitignore</code>。完成上面的基线提交后，它们才会从待提交列表消失。</p>
 <p>初始化不会自动执行这些 Git 命令。之后可新建 <code>notes/pa0.md</code> 记录环境、遇到的问题和解决办法，再检查并手动保存：</p>
 <pre><code class="language-bash">git status
 git diff
