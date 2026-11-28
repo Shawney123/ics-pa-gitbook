@@ -14,3 +14,6 @@
 .markdown-section pre {
   line-height: 1.3;
 }
+
+/* Personal-study edition marker, 2026-11-28. */
+.self-study-banner { margin: 0 0 1.5em; padding: .8em 1em; border-left: 4px solid #327da8; background: #edf6fc; font-size: .88em; line-height: 1.6; }

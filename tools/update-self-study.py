@@ -102,6 +102,9 @@ for path in sorted(BOOK.glob('*.html')):
     source = source[:match.start()] + replacement + source[match.end():]
     if 'class="self-study-nav"' not in source:
         source = source.replace('<ul class="summary">', '<ul class="summary">\n<li class="self-study-nav" data-path="self-study.html"><a href="self-study.html">个人自学版导读</a></li>', 1)
+    if stem == 'self-study':
+        source = source.replace('class="chapter active" data-level="1.2.6"', 'class="chapter" data-level="1.2.6"')
+        source = source.replace('class="self-study-nav"', 'class="self-study-nav active"')
     # No exercise submission integration, even though the original plugin is a stub.
     source = re.sub(r'<script src="gitbook/gitbook-plugin-theme-comscore/test.js"></script>', '', source)
     path.write_text(source)
