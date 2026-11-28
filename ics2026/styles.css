@@ -17,3 +17,11 @@
 
 
 .book-summary .summary .chapter-section > a { padding-left: 30px; }
+
+/* Keep long commands and tables inside the reading column. */
+.page-wrapper .page-inner { min-width: 0; }
+.markdown-section table { display: block; max-width: 100%; overflow-x: auto; }
+
+@media (max-width: 1240px) {
+  .page-wrapper .page-inner { width: 100% !important; }
+}
