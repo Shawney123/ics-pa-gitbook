@@ -808,7 +808,7 @@ bash init.sh abstract-machine
 </tr>
 </tbody>
 </table>
-<p>在主工程目录执行 <code>./lab projects</code> 可以查看已获取的项目及引入章节。下载使用新建的自学框架仓库、固定 commit 和 SHA256，不导入 NJU 的 Git 历史。下载和补丁失败不会安装半成品。已有目录一律保留，<code>init.sh</code> 不能用来重置实验。</p>
+<p>在主工程目录执行 <code>./lab projects</code> 可以查看已获取的项目及引入章节。下载使用新建的自学框架仓库、固定 commit 和 SHA256，不导入 NJU 的 Git 历史。Nanos 的客户机代码需要 Navy 的头文件；3.3 节两次获取之间会暂缓该目标的 clangd 索引，取得两者后再刷新。下载和补丁失败不会安装半成品。已有目录一律保留，<code>init.sh</code> 不能用来重置实验。</p>
 <p>取回的项目是普通源码目录，没有嵌套 <code>.git</code>。可在主工程中手动 <code>git add am-kernels</code> 等，记录自己当前使用的基础框架和后续修改。新仓库各自保留原作者署名和许可；工程改动没有填入实验解答。</p>
 <h2 id="zsh">环境变量与 zsh</h2>
 <p><code>init.sh</code> 不修改 <code>~/.bashrc</code> 或 <code>~/.zshrc</code>。<code>./lab</code> 总是以自己所在目录定位项目。要继续执行讲义原有的 <code>make</code> 命令，在主工程根目录运行：</p>

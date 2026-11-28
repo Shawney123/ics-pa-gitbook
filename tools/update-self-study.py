@@ -33,7 +33,7 @@ if not (BOOK / 'self-study.html').exists():
     (BOOK / 'self-study.html').write_text(template)
 
 for path in sorted(BOOK.glob('*.html')):
-    source = path.read_text()
+    source = path.read_text().replace('href="www.google.com"', 'href="https://www.google.com"')
     match = SECTION.search(source)
     if match is None:
         continue
@@ -100,7 +100,7 @@ for path in sorted(BOOK.glob('*.html')):
     section.insert(0, fragment(BANNER))
     replacement = etree.tostring(section, encoding='unicode', method='html')
     source = source[:match.start()] + replacement + source[match.end():]
-    if 'class="self-study-nav"' not in source:
+    if 'class="self-study-nav' not in source:
         source = source.replace('<ul class="summary">', '<ul class="summary">\n<li class="self-study-nav" data-path="self-study.html"><a href="self-study.html">个人自学版导读</a></li>', 1)
     if stem == 'self-study':
         source = source.replace('class="chapter active" data-level="1.2.6"', 'class="chapter" data-level="1.2.6"')
