@@ -120,7 +120,7 @@
 <h2 id="如何判断一个阶段已经完成">如何判断一个阶段已经完成</h2>
 <p>逐项检查该阶段要求，实现后使用公开用例和自己构造的边界用例验证。构建成功、<code>doctor</code> 或 <code>smoke</code> 通过，都不能代替实验功能验收。</p>
 <h2 id="为什么源码目录比讲义后面的结构少">为什么源码目录比讲义后面的结构少</h2>
-<p>项目按章节获取。PA0 只有 <code>nemu</code>、<code>abstract-machine</code>、<code>fceux-am</code>；1.1 节引入 <code>am-kernels</code>；3.3 节引入 <code>nanos-lite</code> 和 <code>navy-apps</code>。执行 <code>./lab projects</code> 查看状态，初始化命令保留已有目录。</p>
+<p>主仓库不预装项目源码。按 0.6 节执行初始化后，PA0 只有 <code>nemu</code>、<code>abstract-machine</code>、<code>fceux-am</code>；1.1 节引入 <code>am-kernels</code>；3.3 节引入 <code>nanos-lite</code> 和 <code>navy-apps</code>。执行 <code>./lab projects</code> 查看状态，初始化命令保留已有目录。</p>
 <h2 id="命令与讲义不一致时如何处理">命令与讲义不一致时如何处理</h2>
 <p>源码和工具的实际接口优先。先运行 <code>./lab --help</code>，阅读对应 Makefile 和接口声明。直接执行 <code>make</code> 前，在工程根目录运行 <code>eval "$(./lab env)"</code>；新终端需要重新设置。</p>
 <h2 id="构建失败从哪里查起">构建失败从哪里查起</h2>

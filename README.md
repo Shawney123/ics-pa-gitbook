@@ -4,7 +4,7 @@
 
 从 PA0 到 PA4，按章节获取源码、实现功能并测试。
 
-- PA0：`nemu`、`abstract-machine`、`fceux-am`。
+- PA0：先克隆不含项目源码的主框架，再初始化 `nemu`、`abstract-machine`、`fceux-am`。
 - 1.1 节：获取 `am-kernels`。
 - 3.3 节：获取 `nanos-lite` 和 `navy-apps`。
 

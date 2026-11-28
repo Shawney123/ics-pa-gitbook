@@ -6,7 +6,7 @@
 
 ## 为什么源码目录比讲义后面的结构少
 
-项目按章节获取。PA0 只有 `nemu`、`abstract-machine`、`fceux-am`；1.1 节引入 `am-kernels`；3.3 节引入 `nanos-lite` 和 `navy-apps`。执行 `./lab projects` 查看状态，初始化命令保留已有目录。
+主仓库不预装项目源码。按 0.6 节执行初始化后，PA0 只有 `nemu`、`abstract-machine`、`fceux-am`；1.1 节引入 `am-kernels`；3.3 节引入 `nanos-lite` 和 `navy-apps`。执行 `./lab projects` 查看状态，初始化命令保留已有目录。
 
 ## 命令与讲义不一致时如何处理
 

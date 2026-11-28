@@ -6,7 +6,7 @@
 
 | 阶段 | 内容 | 源码获取 |
 | --- | --- | --- |
-| [PA0：开发环境](PA0.html) | 工具、终端、编辑器和工程初始化 | `nemu`、`abstract-machine`、`fceux-am` |
+| [PA0：开发环境](PA0.html) | 工具、终端、编辑器和工程初始化 | 先获取主框架，再逐步初始化 `nemu`、`abstract-machine`、`fceux-am` |
 | [PA1：最简单的计算机](PA1.html) | 简易调试器、表达式、监视点 | [1.1 节](1.1.html)获取 `am-kernels` |
 | [PA2：冯诺依曼计算机](PA2.html) | 指令执行、运行库、输入输出 | 继续使用现有项目 |
 | [PA3：批处理系统](PA3.html) | 异常、自陷、加载与系统调用 | [3.3 节](3.3.html)获取 `nanos-lite` 和 `navy-apps` |
