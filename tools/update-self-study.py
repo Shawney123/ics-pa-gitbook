@@ -7,6 +7,7 @@ original attribution and license remain in each reading page's footer.
 from pathlib import Path
 from html import escape
 import json
+import hashlib
 import re
 import subprocess
 from lxml import html, etree
@@ -16,6 +17,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / 'ics2026'
+STYLE_VERSION = hashlib.sha256((BOOK/'styles.css').read_bytes()).hexdigest()[:12]
 SECTION = re.compile(r'<section class="normal markdown-section">[\s\S]*?</section>')
 METADATA = re.compile(r'gitbook.page.hasChanged\((.*?)\);')
 REDIRECTS = {'self-study': 'index.html', 'changelog': 'index.html', 'blank': 'index.html'}
@@ -144,6 +146,7 @@ for path in sorted(BOOK.glob('*.html')):
     source = re.sub(r'<meta name="robots"[^>]*>\s*','',source)
     source = source.replace('<meta charset="UTF-8">','<meta charset="UTF-8">\n<meta name="robots" content="noindex,nofollow,noarchive">',1)
     source = source.replace('<html lang=""','<html lang="zh-CN"')
+    source = re.sub(r'href="styles\.css(?:\?[^" ]*)?"', f'href="styles.css?v={STYLE_VERSION}"', source)
     source = re.sub(r'<script src="gitbook/gitbook-plugin-(?:theme-comscore/test|sharing/buttons).js"></script>','',source)
     sources[stem] = source
 
