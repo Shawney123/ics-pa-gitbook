@@ -112,6 +112,19 @@ for path in sorted(BOOK.glob('*.html')):
                     remove(heading)
                     for node in following:
                         remove(node)
+        if stem == '1.3':
+            # Keep this correction reproducible without rewriting the rest of
+            # the experimental chapter or dropping its existing information boxes.
+            for node in list(section.xpath('.//p')):
+                if '为此, 我们可以键入' in node.text_content() or node.get('id') == 'nemu-build-dry-run':
+                    replace(node, '<div id="nemu-build-dry-run"><p>我们可以先查看 NEMU 构建时展开的命令，再反过来理解 <code>$(CFLAGS)</code> 等变量的值。完成前面的 NEMU 配置后，在 <code>ics-pa/</code> 根目录执行：</p><pre><code class="lang-bash">make -C nemu -nB</code></pre><p><code>-C nemu</code> 先进入 NEMU 子目录，<code>-n</code> 打印通常将执行的配方，<code>-B</code> 强制重新考虑目标，即使已有构建产物也会展开编译和链接命令。也可以先 <code>cd nemu</code>，再执行 <code>make -nB</code>。</p><div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title">区分主工程入口与子项目</h5></div><div class="panel-body"><p>主工程根目录的 <code>make</code> 和 <code>make build</code> 默认通过递归 Make 构建 NEMU，所以在根目录直接执行 <code>make -nB</code> 也能看到真实编译命令。工具帮助改用 <code>make help</code> 或 <code>./lab --help</code>。学习其它子项目的 Makefile 时，请使用对应的 <code>make -C 路径</code>，不要把主工程工具命令当成子项目构建规则。</p><p><code>-n</code> 不是任意 Makefile 的完全无副作用预览：递归 <code>$(MAKE)</code> 仍会进入子 Make 打印配方，解析阶段的 <code>$(shell ...)</code> 和配置检查仍可能执行。这里主要观察打印出的编译和链接命令。</p></div></div><p>输出取决于当前选择的 ISA、menuconfig 选项和工具链，不要求与下面的 RV32 示例逐字相同。运行后，可以看到很多形如</p></div>')
+            # On later generator runs the replacement is already a div.
+            # The static chapter retains it verbatim, so no duplicate is added.
+            for node in section.xpath('.//pre/code'):
+                if '├── scripts' in node.text_content():
+                    node.text = node.text_content().replace('│   ├── git.mk                 # git版本控制相关\n', '')
+                if '├── Makefile           # 环境与工具入口；构建不自动提交' in node.text_content():
+                    node.text = node.text_content().replace('├── Makefile           # 环境与工具入口；构建不自动提交', '├── Makefile           # 默认构建 NEMU；也提供显式工具入口')
         for link in section.xpath('.//a[@href]'):
             href = unquote(link.get('href'))
             if href == '2.2.html#去除endbr32指令':
