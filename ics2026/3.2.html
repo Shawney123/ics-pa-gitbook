@@ -508,7 +508,7 @@ CISC和RISC的做法正好相反, CISC都交给硬件来做, 而RISC则交给软
 在它看来, 这次时空之旅就好像没有发生过一样.</p>
 <div class="panel panel-warning"><div class="panel-heading"><h5 class="panel-title" id="恢复上下文"><i class="fa fa-edit"></i> 恢复上下文</h5></div><div class="panel-body"><p>你需要实现这一过程中的新指令. 重新运行<code>yield test</code>.
 如果你的实现正确, <code>yield test</code>将不断输出<code>y</code>.</p></div></div>
-<!-- -->
+<div class="exercise-check" id="exercise-check-3.2-0"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa3.cte --case yield</code></pre><p>完成异常响应、CTE、事件分发与恢复后，检查三次自陷及返回。</p><p>结果日志列出测试输入，失败时显示预期与实际结果。编译诊断单独保存在 <code>*.build.log</code>，完整运行输出在 <code>*.raw.log</code>；路径位于 <code>tests/build/acceptance/</code>。可用 <code>./lab check --list</code> 查看全部独立用例。</p></div><!-- -->
 <div class="panel panel-warning"><div class="panel-heading"><h5 class="panel-title" id="必答题需要在实验报告中回答---理解穿越时空的旅程"><i class="fa fa-edit"></i> 必答题(需要在实验报告中回答) - 理解穿越时空的旅程</h5></div><div class="panel-body"><p>从<code>yield test</code>调用<code>yield()</code>开始, 到从<code>yield()</code>返回的期间, 这一趟旅程具体经历了什么?
 软(AM, <code>yield test</code>)硬(NEMU)件是如何相互协助来完成这趟旅程的? 你需要解释这一过程中的每一处细节,
 包括涉及的每一行汇编代码/C代码的行为, 尤其是一些比较关键的指令/变量.
@@ -537,7 +537,7 @@ CISC和RISC的做法正好相反, CISC都交给硬件来做, 而RISC则交给软
 <div class="panel panel-warning"><div class="panel-heading"><h5 class="panel-title" id="实现etrace"><i class="fa fa-edit"></i> 实现etrace</h5></div><div class="panel-body"><p>你已经在NEMU中实现了很多trace工具了, 要实现etrace自然也难不倒你啦.</p></div></div>
 <!-- -->
 <div class="panel panel-success"><div class="panel-heading"><h5 class="panel-title" id="温馨提示"><i class="fa fa-lightbulb-o"></i> 温馨提示</h5></div><div class="panel-body"><p>PA3阶段1到此结束.</p></div></div>
-<div class="panel panel-info" id="incremental-checks"><div class="panel-heading"><h5 class="panel-title">逐项自测</h5></div><div class="panel-body"><p>不必等整个阶段写完。在实验工程根目录执行 <code>./lab check pa3.cte --list</code> 查看独立用例和前提；完成对应功能后，可以先运行 <code>./lab check pa3.cte --case yield</code>。测试日志位于 <code>tests/build/acceptance/</code>，完整说明见工程的 <code>docs/testing.md</code>。</p><p>PASS 只代表选中的公开断言通过。需要真实交互或整机配合的项目标为 MANUAL，不会自动判定通过；测试不修改你的实现或架构配置。</p></div></div><footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
+<footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
 
     </div>
     <div class="search-results">

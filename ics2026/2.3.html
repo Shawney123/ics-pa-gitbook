@@ -388,7 +388,16 @@ NEMU中实现了一个批处理模式, 可以在启动NEMU之后直接运行客�
 <div class="panel panel-warning"><div class="panel-heading"><h5 class="panel-title" id="实现字符串处理函数"><i class="fa fa-edit"></i> 实现字符串处理函数</h5></div><div class="panel-body"><p>根据需要实现<code>abstract-machine/klib/src/string.c</code>中列出的字符串处理函数,
 让<code>cpu-tests</code>中的测试用例<code>string</code>可以成功运行.
 关于这些库函数的具体行为, 请务必RTFM.</p></div></div>
-<!-- -->
+<div class="exercise-check" id="exercise-check-2.3-0"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa2.klib --case strlen
+./lab check pa2.klib --case strcpy
+./lab check pa2.klib --case strncpy
+./lab check pa2.klib --case strcat
+./lab check pa2.klib --case strcmp
+./lab check pa2.klib --case strncmp
+./lab check pa2.klib --case memset
+./lab check pa2.klib --case memcpy
+./lab check pa2.klib --case memmove
+./lab check pa2.klib --case memcmp</code></pre><p>可逐个验证，不必先实现其它库函数；源码本身以及所选函数主动调用的依赖仍须能编译。</p><p>结果日志列出测试输入，失败时显示预期与实际结果。编译诊断单独保存在 <code>*.build.log</code>，完整运行输出在 <code>*.raw.log</code>；路径位于 <code>tests/build/acceptance/</code>。可用 <code>./lab check --list</code> 查看全部独立用例。</p></div><!-- -->
 <div class="panel panel-danger"><div class="panel-heading"><h5 class="panel-title" id="计算机系统中的约定与未定义行为"><i class="fa fa-bullhorn"></i> 计算机系统中的约定与未定义行为</h5></div><div class="panel-body"><p>无处不在的手册其实折射出计算机系统工作的一种基本原则: 遵守约定.</p><p>违反约定会发生什么呢? 最常见的就是程序无法得到正确的结果.
 例如你实现的<code>strcpy()</code>没有拷贝末尾的<code>\0</code>, 违反了手册的约定,
 按照C语言标准的约定, 调用这个错误的<code>strcpy()</code>很可能会得到一个超长的目标字符串.
@@ -440,7 +449,8 @@ datalab是CMU设计的实验, 但原作者也会编写出含有UB的代码,
 具体行为可以参考<code>man 3 printf</code>.
 目前你只需要实现<code>%s</code>和<code>%d</code>就能通过<code>hello-str</code>的测试了,
 其它功能(包括位宽, 精度等)可以在将来需要的时候再自行实现.</p></div></div>
-<!-- -->
+<div class="exercise-check" id="exercise-check-2.3-1"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa2.klib --case sprintf
+./lab check pa2.klib --case snprintf</code></pre><p>先检查 sprintf；snprintf 是额外的限长格式化检查，默认不运行。</p></div><!-- -->
 <div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="stdarg是如何实现的"><i class="fa fa-question-circle"></i> stdarg是如何实现的?</h5></div><div class="panel-body"><p><code>stdarg.h</code>中包含一些获取函数调用参数的宏, 它们可以看做是调用约定中关于参数传递方式的抽象.
 不同ISA的ABI规范会定义不同的函数参数传递方式, 如果让你来实现这些宏, 你会如何实现?</p></div></div>
 <h3 id="重新认识计算机-计算机是个抽象层">重新认识计算机: 计算机是个抽象层</h3>
@@ -544,7 +554,7 @@ PA会把添加新特性的过程作为案例, 让大家不断地从这两个视�
 大家在做实验的时候也可以多多思考: 我现在写的代码究竟位于哪一个抽象层?
 代码的具体行为究竟是什么?
 <img src="images/pa-concept.png" alt="pa-concept"></p></div></div>
-<div class="panel panel-info" id="incremental-checks"><div class="panel-heading"><h5 class="panel-title">逐项自测</h5></div><div class="panel-body"><p>不必等整个阶段写完。在实验工程根目录执行 <code>./lab check pa2.klib --list</code> 查看独立用例和前提；完成对应功能后，可以先运行 <code>./lab check pa2.klib --case strlen</code>。测试日志位于 <code>tests/build/acceptance/</code>，完整说明见工程的 <code>docs/testing.md</code>。</p><p>PASS 只代表选中的公开断言通过。需要真实交互或整机配合的项目标为 MANUAL，不会自动判定通过；测试不修改你的实现或架构配置。</p></div></div><footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
+<footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
 
     </div>
     <div class="search-results">

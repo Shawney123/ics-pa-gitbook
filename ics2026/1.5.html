@@ -191,7 +191,7 @@
 <li>为算术表达式中的各种token类型添加规则, 你需要注意C语言字符串中转义字符的存在和正则表达式中元字符的功能.</li>
 <li>在成功识别出token后, 将token的信息依次记录到<code>tokens</code>数组中.</li>
 </ul></div></div>
-<!-- -->
+<div class="exercise-check" id="exercise-check-1.5-0"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa1.expr --case lexer</code></pre><p>此项只调用分词，不要求递归求值已完成。</p><p>结果日志列出测试输入，失败时显示预期与实际结果。编译诊断单独保存在 <code>*.build.log</code>，完整运行输出在 <code>*.raw.log</code>；路径位于 <code>tests/build/acceptance/</code>。可用 <code>./lab check --list</code> 查看全部独立用例。</p></div><!-- -->
 <div class="panel panel-danger"><div class="panel-heading"><h5 class="panel-title" id="调试公理"><i class="fa fa-bullhorn"></i> 调试公理</h5></div><div class="panel-body"><ul>
 <li>The machine is always right. (机器永远是对的)<ul>
 <li>Corollary: If the program does not produce the desired output, it is the programmer's fault.</li>
@@ -390,7 +390,13 @@ case 3:
 <div class="panel panel-warning"><div class="panel-heading"><h5 class="panel-title" id="实现算术表达式的递归求值"><i class="fa fa-edit"></i> 实现算术表达式的递归求值</h5></div><div class="panel-body"><p>由于ICS不是算法课, 我们已经把递归求值的思路和框架都列出来了.
 你需要做的是理解这一思路, 然后在框架中填充相应的内容.
 实现表达式求值的功能之后, <code>p</code>命令也就不难实现了.</p></div></div>
-<!-- -->
+<div class="exercise-check" id="exercise-check-1.5-1"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa1.expr --case number
+./lab check pa1.expr --case add-sub
+./lab check pa1.expr --case mul-div
+./lab check pa1.expr --case precedence --case parentheses
+./lab check pa1.expr --case invalid --case divide-zero
+./lab check pa1.expr --case overflow
+./lab check pa1.expr --case p</code></pre><p>每完成一个子功能，就单独运行对应命令；p 需要算术求值已完成。</p></div><!-- -->
 <div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="实现带有负数的算术表达式的求值-选做"><i class="fa fa-edit"></i> 实现带有负数的算术表达式的求值 (选做)</h5></div><div class="panel-body"><p>在上述实现中, 我们并没有考虑负数的问题, 例如</p><pre><code>"1 + -1"
 "--1"    /* 我们不实现自减运算, 这里应该解释成 -(-1) = 1 */
 </code></pre><p>它们会被判定为不合法的表达式.
@@ -398,7 +404,7 @@ case 3:
 <li>负号和减号都是<code>-</code>, 如何区分它们?</li>
 <li>负号是个单目运算符, 分裂的时候需要注意什么?</li>
 </ul><p>你可以选择不实现负数的功能, 但你很快就要面临类似的问题了.</p></div></div>
-<!-- -->
+<div class="exercise-check" id="exercise-check-1.5-2"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa1.watchpoints --case unary</code></pre></div><!-- -->
 <div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="从表达式求值窥探编译器"><i class="fa fa-comment-o"></i> 从表达式求值窥探编译器</h5></div><div class="panel-body"><p>你在程序设计课上已经知道, 编译是一个将高级语言转换成机器语言的过程.
 但你是否曾经想过, 机器是怎么读懂你的代码的?
 回想你实现表达式求值的过程, 你是否有什么新的体会?</p><p>事实上, 词法分析也是编译器编译源代码的第一个步骤, 编译器也需要从你的源代码中识别出token,
@@ -492,9 +498,9 @@ ICS理论课会有专门的章节来讲解C代码和汇编指令的关系,
 </code></pre><p>再稍微改造一下NEMU的<code>main()</code>函数, 让其读入<code>input</code>文件中的测试表达式后,
 直接调用<code>expr()</code>, 并与结果进行比较.
 为了容纳长表达式的求值, 你还需要对<code>tokens</code>数组的大小进行修改.</p><p>随着你的程序通过越来越多的测试, 你会对你的代码越来越有信心.</p></div></div>
-<!-- -->
+<div class="exercise-check" id="exercise-check-1.5-3"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa1.expr --case random</code></pre><p>这里是 100 个固定种子的公开算术用例，日志逐项列出输入；仍需编写自己的表达式生成器。</p></div><!-- -->
 <div class="panel panel-success"><div class="panel-heading"><h5 class="panel-title" id="温馨提示"><i class="fa fa-flag"></i> 温馨提示</h5></div><div class="panel-body"><p>PA1阶段2到此结束.</p></div></div>
-<div class="panel panel-info" id="incremental-checks"><div class="panel-heading"><h5 class="panel-title">逐项自测</h5></div><div class="panel-body"><p>不必等整个阶段写完。在实验工程根目录执行 <code>./lab check pa1.expr --list</code> 查看独立用例和前提；完成对应功能后，可以先运行 <code>./lab check pa1.expr --case lexer</code>。测试日志位于 <code>tests/build/acceptance/</code>，完整说明见工程的 <code>docs/testing.md</code>。</p><p>PASS 只代表选中的公开断言通过。需要真实交互或整机配合的项目标为 MANUAL，不会自动判定通过；测试不修改你的实现或架构配置。</p></div></div><footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
+<footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
 
     </div>
     <div class="search-results">

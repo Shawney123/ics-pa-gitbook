@@ -1,0 +1,365 @@
+{
+  "1.3": [
+    {
+      "heading": "优美地退出",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa1.debugger --case q"
+      ],
+      "note": "直接输入 q 的退出检查；先自行分析并修复讲义中的问题。"
+    }
+  ],
+  "1.4": [
+    {
+      "heading": "单步执行",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa1.debugger --case si",
+        "./lab check pa1.debugger --case si-args"
+      ],
+      "note": "先检查缺省一步和指定步数，再检查非法参数与溢出。"
+    },
+    {
+      "heading": "打印寄存器",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa1.debugger --case info-r",
+        "./lab check pa1.debugger --case registers"
+      ],
+      "note": "前一项检查命令分派；后一项检查所选架构实际显示的寄存器。"
+    },
+    {
+      "heading": "扫描内存",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa1.debugger --case x",
+        "./lab check pa1.debugger --case x-args"
+      ],
+      "note": "使用两个已知内存字检查输出；地址字面量由夹具提供，不依赖完整表达式求值。"
+    }
+  ],
+  "1.5": [
+    {
+      "heading": "实现算术表达式的词法分析",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa1.expr --case lexer"
+      ],
+      "note": "此项只调用分词，不要求递归求值已完成。"
+    },
+    {
+      "heading": "实现算术表达式的递归求值",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa1.expr --case number",
+        "./lab check pa1.expr --case add-sub",
+        "./lab check pa1.expr --case mul-div",
+        "./lab check pa1.expr --case precedence --case parentheses",
+        "./lab check pa1.expr --case invalid --case divide-zero",
+        "./lab check pa1.expr --case overflow",
+        "./lab check pa1.expr --case p"
+      ],
+      "note": "每完成一个子功能，就单独运行对应命令；p 需要算术求值已完成。"
+    },
+    {
+      "heading": "实现带有负数的算术表达式的求值 (选做)",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa1.watchpoints --case unary"
+      ],
+      "note": ""
+    },
+    {
+      "heading": "实现表达式生成器",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa1.expr --case random"
+      ],
+      "note": "这里是 100 个固定种子的公开算术用例，日志逐项列出输入；仍需编写自己的表达式生成器。"
+    }
+  ],
+  "1.6": [
+    {
+      "heading": "扩展表达式求值的功能",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa1.watchpoints --case hex",
+        "./lab check pa1.watchpoints --case register",
+        "./lab check pa1.watchpoints --case dereference",
+        "./lab check pa1.watchpoints --case logic",
+        "./lab check pa1.watchpoints --case short-circuit"
+      ],
+      "note": "各扩展可独立选择；short-circuit 为额外的短路检查，默认不运行。"
+    },
+    {
+      "heading": "实现监视点池的管理",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa1.watchpoints --case pool"
+      ],
+      "note": "检查 32 个槽位、耗尽与释放后复用；需要 w/d/info w 已接入。"
+    },
+    {
+      "heading": "实现监视点",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa1.watchpoints --case lifecycle",
+        "./lab check pa1.watchpoints --case trigger"
+      ],
+      "note": "先检查建立、列出和删除，再检查 PC 改变后停止执行；后者还需要 si。"
+    }
+  ],
+  "2.2": [
+    {
+      "heading": "运行第一个C程序",
+      "tag": "h2",
+      "commands": [
+        "./lab check pa2.cpu --case dummy"
+      ],
+      "note": "只选择 dummy；必须实际执行到 HIT GOOD TRAP。"
+    },
+    {
+      "heading": "运行更多的程序",
+      "tag": "h2",
+      "commands": [
+        "./lab check pa2.cpu --list"
+      ],
+      "note": "列出已获取的 cpu-tests 后，用 --case 名称选择一个程序。"
+    }
+  ],
+  "2.3": [
+    {
+      "heading": "实现字符串处理函数",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa2.klib --case strlen",
+        "./lab check pa2.klib --case strcpy",
+        "./lab check pa2.klib --case strncpy",
+        "./lab check pa2.klib --case strcat",
+        "./lab check pa2.klib --case strcmp",
+        "./lab check pa2.klib --case strncmp",
+        "./lab check pa2.klib --case memset",
+        "./lab check pa2.klib --case memcpy",
+        "./lab check pa2.klib --case memmove",
+        "./lab check pa2.klib --case memcmp"
+      ],
+      "note": "可逐个验证，不必先实现其它库函数；源码本身以及所选函数主动调用的依赖仍须能编译。"
+    },
+    {
+      "heading": "实现sprintf",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa2.klib --case sprintf",
+        "./lab check pa2.klib --case snprintf"
+      ],
+      "note": "先检查 sprintf；snprintf 是额外的限长格式化检查，默认不运行。"
+    }
+  ],
+  "2.4": [
+    {
+      "heading": "测试你的klib",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa2.klib --list",
+        "./lab check pa2.klib --case memmove"
+      ],
+      "note": "这些是公开的基础用例，仍需根据本节的方法补充自己的边界测试。"
+    },
+    {
+      "heading": "Differential Testing",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa2.trace --case difftest"
+      ],
+      "note": "此项显示人工验收步骤（MANUAL），需要独立 REF；不会自动判定通过。"
+    }
+  ],
+  "2.5": [
+    {
+      "heading": "实现printf",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa2.klib --case printf"
+      ],
+      "note": "分别核对 putch 输出内容和 printf 返回长度。"
+    },
+    {
+      "heading": "时钟",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa2.ioe --case timer"
+      ],
+      "note": "完成时钟接口和相应 CPU/TRM 后运行；配置中需已启用时钟设备。"
+    },
+    {
+      "heading": "键盘",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa2.ioe --case keyboard"
+      ],
+      "note": "此项显示人工验收步骤（MANUAL），需要实际按下和释放按键。"
+    },
+    {
+      "heading": "VGA",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa2.ioe --case gpu-config",
+        "./lab check pa2.ioe --case gpu"
+      ],
+      "note": "配置检查只验证尺寸和存在状态；像素、同步和画面仍按 MANUAL 步骤检查。"
+    }
+  ],
+  "3.2": [
+    {
+      "heading": "恢复上下文",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa3.cte --case yield"
+      ],
+      "note": "完成异常响应、CTE、事件分发与恢复后，检查三次自陷及返回。"
+    }
+  ],
+  "3.3": [
+    {
+      "heading": "实现loader",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa3.loader --case segments",
+        "./lab check pa3.loader --case bss",
+        "./lab check pa3.loader --case entry"
+      ],
+      "note": "直接调用当前 loader，使用受控 ELF64 文件与缓冲区；不依赖学生文件系统或 CPU。需要 64 位宿主，且不启用 HAS_VME；客户机程序执行仍需集成检查。"
+    },
+    {
+      "heading": "实现SYS_exit系统调用",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa3.loader --case dummy"
+      ],
+      "note": "此项给出 dummy 与退出系统调用的人工集成验收步骤（MANUAL）。"
+    },
+    {
+      "heading": "在Nanos-lite上运行Hello world",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa3.loader --case hello"
+      ],
+      "note": "此项给出 write、stdout 和退出的人工集成验收步骤（MANUAL）。"
+    }
+  ],
+  "3.4": [
+    {
+      "heading": "实现完整的文件系统",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa3.fs --case read",
+        "./lab check pa3.fs --case eof",
+        "./lab check pa3.fs --case seek",
+        "./lab check pa3.fs --case offsets",
+        "./lab check pa3.fs --case write"
+      ],
+      "note": "每完成一个接口就选择对应项；使用 /fixture-a=abcdefgh、/fixture-b=WXYZ 的测试 ramdisk，不依赖 loader 或学生 klib。"
+    },
+    {
+      "heading": "操作系统之上的IOE",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa3.fs --case devices"
+      ],
+      "note": "此项显示设备文件的人工集成验收步骤（MANUAL）。"
+    }
+  ],
+  "3.5": [
+    {
+      "heading": "更丰富的运行时环境",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa3.apps --case ndl",
+        "./lab check pa3.apps --case sdl"
+      ],
+      "note": "这些命令显示独立的人工验收步骤（MANUAL），需实际检查时间、输入和画面。"
+    },
+    {
+      "heading": "Navy中的应用程序",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa3.apps --case nterm"
+      ],
+      "note": "终端交互按 MANUAL 步骤验收。"
+    }
+  ],
+  "4.1": [
+    {
+      "heading": "创建内核线程上下文",
+      "tag": "h4",
+      "commands": [
+        "./lab check pa3.cte --case kcontext"
+      ],
+      "note": "检查入口与参数；需要 CPU/TRM、异常响应、yield 与 kcontext。"
+    },
+    {
+      "heading": "实现上下文切换(2)",
+      "tag": "h5",
+      "commands": [
+        "./lab check pa4.context --case switch",
+        "./lab check pa4.context --case scheduler"
+      ],
+      "note": "switch 自动检查 AM 两个上下文交替及局部状态；scheduler 单独给出 Nanos 调度的人工验收步骤。"
+    }
+  ],
+  "4.3": [
+    {
+      "heading": "将虚存管理抽象成VME",
+      "tag": "h2",
+      "commands": [
+        "./lab check pa4.vme --case map"
+      ],
+      "note": "分页相关命令显示人工验收步骤（MANUAL）。"
+    },
+    {
+      "heading": "支持虚存管理的多道程序",
+      "tag": "h2",
+      "commands": [
+        "./lab check pa4.vme --case isolation",
+        "./lab check pa4.vme --case brk"
+      ],
+      "note": "分别检查地址空间隔离与堆增长（MANUAL）。"
+    }
+  ],
+  "4.4": [
+    {
+      "heading": "来自外部的声音",
+      "tag": "h2",
+      "commands": [
+        "./lab check pa4.preempt --case timer-irq"
+      ],
+      "note": "先按 MANUAL 步骤验证时钟中断。"
+    },
+    {
+      "heading": "基于时间片的进程调度",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa4.preempt --case preemption"
+      ],
+      "note": "不主动 yield 的程序也应持续推进，按 MANUAL 步骤验证。"
+    },
+    {
+      "heading": "栈切换的具体实现",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa4.preempt --case stacks"
+      ],
+      "note": "按 MANUAL 步骤检查系统调用与中断交错时的栈和寄存器。"
+    }
+  ],
+  "4.5": [
+    {
+      "heading": "展示你的计算机系统",
+      "tag": "h3",
+      "commands": [
+        "./lab check pa4.showcase --case apps"
+      ],
+      "note": "完整应用需要实际交互，按 MANUAL 步骤检查。"
+    }
+  ]
+}

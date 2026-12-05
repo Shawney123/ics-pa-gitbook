@@ -21,6 +21,7 @@ STYLE_VERSION = hashlib.sha256((BOOK/'styles.css').read_bytes()).hexdigest()[:12
 SECTION = re.compile(r'<section class="normal markdown-section">[\s\S]*?</section>')
 METADATA = re.compile(r'gitbook.page.hasChanged\((.*?)\);')
 REDIRECTS = {'self-study': 'index.html', 'changelog': 'index.html', 'blank': 'index.html'}
+EXERCISE_CHECKS = json.loads((ROOT/'tools/exercise-checks.json').read_text())
 FOOTER = '''<footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer>'''
 
 
@@ -150,24 +151,26 @@ for path in sorted(BOOK.glob('*.html')):
                     value = value.replace('因为RT-Thread的代码无需打包提交','用于单独阅读RT-Thread代码')
                     value = value.replace('下载自本人的固定版本框架仓库','使用固定版本源码')
                     setattr(node,attr,value)
-    checks = {
-        '1.3': ('pa1.debugger', 'q'),
-        '1.4': ('pa1.debugger', 'si'),
-        '1.5': ('pa1.expr', 'lexer'),
-        '1.6': ('pa1.watchpoints', 'hex'),
-        '2.2': ('pa2.cpu', 'dummy'),
-        '2.3': ('pa2.klib', 'strlen'),
-        '2.5': ('pa2.ioe', 'timer'),
-        '3.2': ('pa3.cte', 'yield'),
-        '3.3': ('pa3.loader', 'segments'),
-        '3.4': ('pa3.fs', 'read'),
-        '4.1': ('pa4.context', 'switch'),
-    }
-    if stem in checks:
-        for node in list(section.xpath('.//*[@id="incremental-checks"]')):
-            remove(node)
-        stage, case = checks[stem]
-        section.append(fragment(f'<div class="panel panel-info" id="incremental-checks"><div class="panel-heading"><h5 class="panel-title">逐项自测</h5></div><div class="panel-body"><p>不必等整个阶段写完。在实验工程根目录执行 <code>./lab check {stage} --list</code> 查看独立用例和前提；完成对应功能后，可以先运行 <code>./lab check {stage} --case {case}</code>。测试日志位于 <code>tests/build/acceptance/</code>，完整说明见工程的 <code>docs/testing.md</code>。</p><p>PASS 只代表选中的公开断言通过。需要真实交互或整机配合的项目标为 MANUAL，不会自动判定通过；测试不修改你的实现或架构配置。</p></div></div>'))
+    # Remove previously rendered commands before locating original exercise text.
+    for node in list(section.xpath('.//*[@id="incremental-checks" or @class="exercise-check"]')):
+        remove(node)
+    for index, check in enumerate(EXERCISE_CHECKS.get(stem, [])):
+        headings = section.xpath('.//' + (check['tag'] or '*'))
+        heading = next((h for h in headings if h.text_content().strip() == check['heading']), None)
+        if heading is None:
+            raise ValueError(f"{stem}: missing exercise heading {check['heading']}")
+        if heading.tag == 'h5':
+            anchor = next(h for h in heading.iterancestors() if 'panel' in h.get('class', '').split())
+        else:
+            # Place the command directly after the feature's introductory paragraph.
+            anchor = heading.getnext()
+            if anchor is None or anchor.tag != 'p':
+                anchor = heading
+        commands = '\n'.join(check['commands'])
+        note = '<p>' + escape(check['note']) + '</p>' if check['note'] else ''
+        guidance = '<p>在实验工程根目录执行对应的测试命令：</p>'
+        logs = '<p>结果日志列出测试输入，失败时显示预期与实际结果。编译诊断单独保存在 <code>*.build.log</code>，完整运行输出在 <code>*.raw.log</code>；路径位于 <code>tests/build/acceptance/</code>。可用 <code>./lab check --list</code> 查看全部独立用例。</p>' if index == 0 else ''
+        anchor.addnext(fragment(f'<div class="exercise-check" id="exercise-check-{stem}-{index}">{guidance}<pre><code class="lang-bash">{escape(commands)}</code></pre>{note}{logs}</div>'))
     section.append(fragment(FOOTER))
     heading = section.xpath('.//h1|.//h2')
     titles[stem] = ' '.join(heading[0].text_content().split()) if heading else stem

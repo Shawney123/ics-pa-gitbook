@@ -406,7 +406,7 @@ RISC架构只提供内存映射I/O的编址方式,
 <div class="panel panel-warning"><div class="panel-heading"><h5 class="panel-title" id="实现printf"><i class="fa fa-edit"></i> 实现printf</h5></div><div class="panel-body"><p>有了<code>putch()</code>, 我们就可以在klib中实现<code>printf()</code>了.</p><p>你之前已经实现了<code>sprintf()</code>了, 它和<code>printf()</code>的功能非常相似,
 这意味着它们之间会有不少重复的代码.
 你已经见识到Copy-Paste编程习惯的坏处了, 思考一下, 如何简洁地实现它们呢?</p><p>实现了<code>printf()</code>之后, 你就可以在AM程序中使用输出调试法了.</p></div></div>
-<!-- -->
+<div class="exercise-check" id="exercise-check-2.5-0"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa2.klib --case printf</code></pre><p>分别核对 putch 输出内容和 printf 返回长度。</p><p>结果日志列出测试输入，失败时显示预期与实际结果。编译诊断单独保存在 <code>*.build.log</code>，完整运行输出在 <code>*.raw.log</code>；路径位于 <code>tests/build/acceptance/</code>。可用 <code>./lab check --list</code> 查看全部独立用例。</p></div><!-- -->
 <div class="panel panel-warning"><div class="panel-heading"><h5 class="panel-title" id="运行alu-tests"><i class="fa fa-edit"></i> 运行alu-tests</h5></div><div class="panel-body"><p>我们在<code>am-kernels/tests/alu-tests/</code>目录下移植了一个专门测试各种C语言运算的程序,
 实现<code>printf()</code>后你就可以运行它了. 编译过程可能需要花费1分钟.</p></div></div>
 <h3 id="时钟">时钟</h3>
@@ -417,7 +417,7 @@ RISC架构只提供内存映射I/O的编址方式,
 i8253计时器初始化时会分别注册<code>0x48</code>处长度为8个字节的端口,
 以及<code>0xa0000048</code>处长度为8字节的MMIO空间, 它们都会映射到两个32位的RTC寄存器.
 CPU可以访问这两个寄存器来获得用64位表示的当前时间.</p>
-<div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="为什么不设置一个64位的rtc寄存器"><i class="fa fa-comment-o"></i> 为什么不设置一个64位的RTC寄存器?</h5></div><div class="panel-body"><p>我们希望设备的设计与CPU解耦, 无论设备接入到何种架构的CPU都能工作.
+<div class="exercise-check" id="exercise-check-2.5-1"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa2.ioe --case timer</code></pre><p>完成时钟接口和相应 CPU/TRM 后运行；配置中需已启用时钟设备。</p></div><div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="为什么不设置一个64位的rtc寄存器"><i class="fa fa-comment-o"></i> 为什么不设置一个64位的RTC寄存器?</h5></div><div class="panel-body"><p>我们希望设备的设计与CPU解耦, 无论设备接入到何种架构的CPU都能工作.
 但32位的CPU无法一次访问64位的设备寄存器, 因此将一个64位的功能拆分成两个32位的设备寄存器,
 可同时支持接入32位和64位CPU.</p></div></div>
 <p><code>abstract-machine/am/include/amdev.h</code>中为时钟的功能定义了两个抽象寄存器:</p>
@@ -582,7 +582,7 @@ i8042芯片初始化时会分别注册<code>0x60</code>处长度为4个字节的
 以及<code>0xa0000060</code>处长度为4字节的MMIO空间, 它们都会映射到i8042的数据寄存器.
 每当用户敲下/释放按键时, 将会把相应的键盘码放入数据寄存器,
 CPU可以访问数据寄存器, 获得键盘码; 当无按键可获取时, 将会返回<code>AM_KEY_NONE</code>.</p>
-<p><code>abstract-machine/am/include/amdev.h</code>中为键盘的功能定义了一个抽象寄存器:</p>
+<div class="exercise-check" id="exercise-check-2.5-2"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa2.ioe --case keyboard</code></pre><p>此项显示人工验收步骤（MANUAL），需要实际按下和释放按键。</p></div><p><code>abstract-machine/am/include/amdev.h</code>中为键盘的功能定义了一个抽象寄存器:</p>
 <ul>
 <li><code>AM_INPUT_KEYBRD</code>, AM键盘控制器, 可读出按键信息.
 <code>keydown</code>为<code>true</code>时表示按下按键, 否则表示释放按键.
@@ -606,7 +606,8 @@ VGA初始化时注册了从<code>0xa1000000</code>开始的一段用于映射到
 R(red), G(green), B(blue), A(alpha)各占8 bit, 其中VGA不使用alpha的信息.
 如果你对VGA编程感兴趣, <a href="https://www.scs.stanford.edu/10wi-cs140/pintos/specs/freevga/home.htm" target="_blank">这里</a>有一个名为FreeVGA的项目,
 里面提供了很多VGA的相关资料.</p>
-<div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="神奇的调色板"><i class="fa fa-question-circle"></i> 神奇的调色板</h5></div><div class="panel-body"><p>现代的显示器一般都支持24位的颜色(R, G, B各占8个bit, 共有<code>2^8*2^8*2^8</code>约1600万种颜色),
+<div class="exercise-check" id="exercise-check-2.5-3"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa2.ioe --case gpu-config
+./lab check pa2.ioe --case gpu</code></pre><p>配置检查只验证尺寸和存在状态；像素、同步和画面仍按 MANUAL 步骤检查。</p></div><div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="神奇的调色板"><i class="fa fa-question-circle"></i> 神奇的调色板</h5></div><div class="panel-body"><p>现代的显示器一般都支持24位的颜色(R, G, B各占8个bit, 共有<code>2^8*2^8*2^8</code>约1600万种颜色),
 为了让屏幕显示不同的颜色成为可能, 在8位颜色深度时会使用调色板的概念.
 调色板是一个颜色信息的数组, 每一个元素占4个字节,
 分别代表R(red), G(green), B(blue), A(alpha)的值.
@@ -897,7 +898,7 @@ CPU, 内存, MMIO, 以及手柄(psg), 卡带(mmc)和图形处理器(ppu)这三�
 </ul></div></div>
 <!-- -->
 <div class="panel panel-success"><div class="panel-heading"><h5 class="panel-title" id="温馨提示"><i class="fa fa-flag"></i> 温馨提示</h5></div><div class="panel-body"><p>完成本节功能要求后，用测试用例验收，并记录实现思路、失败用例和待解决的问题。</p></div></div>
-<div class="panel panel-info" id="incremental-checks"><div class="panel-heading"><h5 class="panel-title">逐项自测</h5></div><div class="panel-body"><p>不必等整个阶段写完。在实验工程根目录执行 <code>./lab check pa2.ioe --list</code> 查看独立用例和前提；完成对应功能后，可以先运行 <code>./lab check pa2.ioe --case timer</code>。测试日志位于 <code>tests/build/acceptance/</code>，完整说明见工程的 <code>docs/testing.md</code>。</p><p>PASS 只代表选中的公开断言通过。需要真实交互或整机配合的项目标为 MANUAL，不会自动判定通过；测试不修改你的实现或架构配置。</p></div></div><footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
+<footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
 
     </div>
     <div class="search-results">

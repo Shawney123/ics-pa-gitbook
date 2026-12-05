@@ -572,7 +572,7 @@ vaddr, paddr分别代表虚拟地址和物理地址. 这些概念在将来才会
 <div class="panel panel-warning"><div class="panel-heading"><h5 class="panel-title" id="优美地退出"><i class="fa fa-edit"></i> 优美地退出</h5></div><div class="panel-body"><p>为了测试大家是否已经理解框架代码, 我们给大家设置一个练习:
 如果在运行NEMU之后直接键入<code>q</code>退出, 你会发现终端输出了一些错误信息.
 请分析这个错误信息是什么原因造成的, 然后尝试在NEMU中修复它.</p></div></div>
-<h3 id="就是这么简单">就是这么简单</h3>
+<div class="exercise-check" id="exercise-check-1.3-0"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa1.debugger --case q</code></pre><p>直接输入 q 的退出检查；先自行分析并修复讲义中的问题。</p><p>结果日志列出测试输入，失败时显示预期与实际结果。编译诊断单独保存在 <code>*.build.log</code>，完整运行输出在 <code>*.raw.log</code>；路径位于 <code>tests/build/acceptance/</code>。可用 <code>./lab check --list</code> 查看全部独立用例。</p></div><h3 id="就是这么简单">就是这么简单</h3>
 <p>事实上, TRM的实现已经都蕴含在上述的介绍中了.</p>
 <ul>
 <li>存储器是个在<code>nemu/src/memory/paddr.c</code>中定义的大数组</li>
@@ -582,7 +582,7 @@ vaddr, paddr分别代表虚拟地址和物理地址. 这些概念在将来才会
 <li>TRM的工作方式通过<code>cpu_exec()</code>和<code>exec_once()</code>体现</li>
 </ul>
 <p>在NEMU中, 我们只需要一些很基础的C语言知识就可以理解最简单的计算机的工作方式, 真应该感谢先驱啊.</p>
-<div class="panel panel-info" id="incremental-checks"><div class="panel-heading"><h5 class="panel-title">逐项自测</h5></div><div class="panel-body"><p>不必等整个阶段写完。在实验工程根目录执行 <code>./lab check pa1.debugger --list</code> 查看独立用例和前提；完成对应功能后，可以先运行 <code>./lab check pa1.debugger --case q</code>。测试日志位于 <code>tests/build/acceptance/</code>，完整说明见工程的 <code>docs/testing.md</code>。</p><p>PASS 只代表选中的公开断言通过。需要真实交互或整机配合的项目标为 MANUAL，不会自动判定通过；测试不修改你的实现或架构配置。</p></div></div><footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
+<footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
 
     </div>
     <div class="search-results">

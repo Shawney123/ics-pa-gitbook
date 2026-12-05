@@ -473,7 +473,7 @@ NEMU的其它代码你都已经有能力理解了.
 <h2 id="运行第一个c程序">运行第一个C程序</h2>
 <p>说了这么多, 现在到了动手实践的时候了.
 首先克隆一个新的子项目<code>am-kernels</code>(你可能已经在PA1中克隆这个子项目了), 里面包含了一些测试程序:</p>
-<pre><code class="lang-bash">cd ics-pa
+<div class="exercise-check" id="exercise-check-2.2-0"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa2.cpu --case dummy</code></pre><p>只选择 dummy；必须实际执行到 HIT GOOD TRAP。</p><p>结果日志列出测试输入，失败时显示预期与实际结果。编译诊断单独保存在 <code>*.build.log</code>，完整运行输出在 <code>*.raw.log</code>；路径位于 <code>tests/build/acceptance/</code>。可用 <code>./lab check --list</code> 查看全部独立用例。</p></div><pre><code class="lang-bash">cd ics-pa
 bash init.sh am-kernels
 eval "$(./lab env)"
 ./lab clangd
@@ -564,7 +564,7 @@ EFLAGS是一个32位寄存器, 但在NEMU中, 我们只会用到EFLAGS中以下�
 <p>未测试代码永远是错的, 你需要更多的测试用例来测试你的NEMU.
 我们在<code>am-kernels/tests/cpu-tests/</code>目录下准备了一些简单的测试用例.
 在该目录下执行</p>
-<pre><code class="lang-bash">make ARCH=<span class="hljs-variable">$ISA</span>-nemu ALL=xxx run
+<div class="exercise-check" id="exercise-check-2.2-1"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa2.cpu --list</code></pre><p>列出已获取的 cpu-tests 后，用 --case 名称选择一个程序。</p></div><pre><code class="lang-bash">make ARCH=<span class="hljs-variable">$ISA</span>-nemu ALL=xxx run
 </code></pre>
 <p>其中<code>xxx</code>为测试用例的名称(不包含<code>.c</code>后缀).</p>
 <p>上述<code>make run</code>的命令最终会启动NEMU, 并运行相应的客户程序.
@@ -636,7 +636,7 @@ mips手册中描述了这一约定, 处理器设计者按照这一约定设计�
 如果有的话, 为什么这个办法是有效的呢?</p></div></div>
 <!-- -->
 <div class="panel panel-success"><div class="panel-heading"><h5 class="panel-title" id="温馨提示"><i class="fa fa-flag"></i> 温馨提示</h5></div><div class="panel-body"><p>PA2阶段1到此结束.</p></div></div>
-<div class="panel panel-info" id="incremental-checks"><div class="panel-heading"><h5 class="panel-title">逐项自测</h5></div><div class="panel-body"><p>不必等整个阶段写完。在实验工程根目录执行 <code>./lab check pa2.cpu --list</code> 查看独立用例和前提；完成对应功能后，可以先运行 <code>./lab check pa2.cpu --case dummy</code>。测试日志位于 <code>tests/build/acceptance/</code>，完整说明见工程的 <code>docs/testing.md</code>。</p><p>PASS 只代表选中的公开断言通过。需要真实交互或整机配合的项目标为 MANUAL，不会自动判定通过；测试不修改你的实现或架构配置。</p></div></div><footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
+<footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
 
     </div>
     <div class="search-results">

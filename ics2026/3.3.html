@@ -382,7 +382,9 @@ loader让计算机的生命周期突破程序的边界:
 如果你的实现正确, 你会看到执行<code>dummy</code>程序时在Nanos-lite中触发了一个未处理事件.
 这说明loader已经成功加载dummy, 并且成功地跳转到dummy中执行了.
 关于未处理的事件, 我们会在下文进行说明.</p></div></div>
-<!-- -->
+<div class="exercise-check" id="exercise-check-3.3-0"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa3.loader --case segments
+./lab check pa3.loader --case bss
+./lab check pa3.loader --case entry</code></pre><p>直接调用当前 loader，使用受控 ELF64 文件与缓冲区；不依赖学生文件系统或 CPU。需要 64 位宿主，且不启用 HAS_VME；客户机程序执行仍需集成检查。</p><p>结果日志列出测试输入，失败时显示预期与实际结果。编译诊断单独保存在 <code>*.build.log</code>，完整运行输出在 <code>*.raw.log</code>；路径位于 <code>tests/build/acceptance/</code>。可用 <code>./lab check --list</code> 查看全部独立用例。</p></div><!-- -->
 <div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="检查elf文件的魔数"><i class="fa fa-edit"></i> 检查ELF文件的魔数</h5></div><div class="panel-body"><p>我们知道ELF文件的开头都有一个特殊的魔数, 为了防止loader加载了一个非ELF格式的文件,
 我们可以在loader中对魔数进行检查:</p><pre><code class="lang-c">assert(*(<span class="hljs-keyword">uint32_t</span> *)elf-&gt;e_ident == <span class="hljs-number">0xBadC0de</span>);
 </code></pre><p>你需要把上述的<code>0xBadC0de</code>换成正确的魔数.</p><p>别小看这个表面上很蠢的<code>assert()</code>,
@@ -509,7 +511,7 @@ CTE会将这个自陷操作打包成一个系统调用事件<code>EVENT_SYSCALL<
 <div class="panel panel-warning"><div class="panel-heading"><h5 class="panel-title" id="实现sysexit系统调用"><i class="fa fa-edit"></i> 实现SYS_exit系统调用</h5></div><div class="panel-body"><p>你需要实现<code>SYS_exit</code>系统调用, 它会接收一个退出状态的参数.
 为了方便测试, 我们目前先直接使用这个参数调用<code>halt()</code>.
 实现成功后, 再次运行dummy程序, 你会看到<code>HIT GOOD TRAP</code>的信息.</p></div></div>
-<!-- -->
+<div class="exercise-check" id="exercise-check-3.3-1"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa3.loader --case dummy</code></pre><p>此项给出 dummy 与退出系统调用的人工集成验收步骤（MANUAL）。</p></div><!-- -->
 <div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="risc-v系统调用号的传递"><i class="fa fa-question-circle"></i> RISC-V系统调用号的传递</h5></div><div class="panel-body"><p>如果你选择的是RISC-V, 你会发现它并不是通过<code>a0</code>来传递系统调用号.
 事实上, 我们参考了RISC-V Linux的系统调用参数传递的约定:
 即在RISC-V Linux上也是通过这个寄存器来传递系统调用号的.
@@ -573,7 +575,7 @@ Nanos-lite可以得到系统调用的所有信息, 包括名字, 参数和返回
 这些工作, Navy中的Newlib库已经为我们准备好了.</p>
 <div class="panel panel-warning"><div class="panel-heading"><h5 class="panel-title" id="在nanos-lite上运行hello-world"><i class="fa fa-edit"></i> 在Nanos-lite上运行Hello world</h5></div><div class="panel-body"><p>Navy中提供了一个<code>hello</code>测试程序(<code>navy-apps/tests/hello</code>),
 它首先通过<code>write()</code>来输出一句话, 然后通过<code>printf()</code>来不断输出.</p><p>你需要实现<code>write()</code>系统调用, 然后把Nanos-lite上运行的用户程序切换成<code>hello</code>程序来运行.</p></div></div>
-<h4 id="堆区管理">堆区管理</h4>
+<div class="exercise-check" id="exercise-check-3.3-2"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa3.loader --case hello</code></pre><p>此项给出 write、stdout 和退出的人工集成验收步骤（MANUAL）。</p></div><h4 id="堆区管理">堆区管理</h4>
 <p>你应该已经在程序设计课上使用过<code>malloc()</code>/<code>free()</code>库函数,
 它们的作用是在用户程序的堆区中申请/释放一块内存区域.
 堆区的使用情况是由libc来进行管理的, 但堆区的大小却需要通过系统调用向操作系统提出更改.
@@ -668,7 +670,7 @@ hello程序在不断地打印字符串, 每一个字符又是经历了什么才�
 通过这种方式, ftrace就可以同时追踪Nanos-lite和用户程序的函数调用了.</p></div></div>
 <!-- -->
 <div class="panel panel-success"><div class="panel-heading"><h5 class="panel-title" id="温馨提示"><i class="fa fa-lightbulb-o"></i> 温馨提示</h5></div><div class="panel-body"><p>PA3阶段2到此结束.</p></div></div>
-<div class="panel panel-info" id="incremental-checks"><div class="panel-heading"><h5 class="panel-title">逐项自测</h5></div><div class="panel-body"><p>不必等整个阶段写完。在实验工程根目录执行 <code>./lab check pa3.loader --list</code> 查看独立用例和前提；完成对应功能后，可以先运行 <code>./lab check pa3.loader --case segments</code>。测试日志位于 <code>tests/build/acceptance/</code>，完整说明见工程的 <code>docs/testing.md</code>。</p><p>PASS 只代表选中的公开断言通过。需要真实交互或整机配合的项目标为 MANUAL，不会自动判定通过；测试不修改你的实现或架构配置。</p></div></div><footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
+<footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
 
     </div>
     <div class="search-results">

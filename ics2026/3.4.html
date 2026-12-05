@@ -257,7 +257,11 @@ ramdisk中的文件数量增加之后, 这种方式就不合适了,
 这样它最终就会被包含在ramdisk镜像中.
 这个测试程序用于进行一些简单的文件读写和定位操作.
 如果你的实现正确, 你将会看到程序输出<code>PASS!!!</code>的信息.</p></div></div>
-<!-- -->
+<div class="exercise-check" id="exercise-check-3.4-0"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa3.fs --case read
+./lab check pa3.fs --case eof
+./lab check pa3.fs --case seek
+./lab check pa3.fs --case offsets
+./lab check pa3.fs --case write</code></pre><p>每完成一个接口就选择对应项；使用 /fixture-a=abcdefgh、/fixture-b=WXYZ 的测试 ramdisk，不依赖 loader 或学生 klib。</p><p>结果日志列出测试输入，失败时显示预期与实际结果。编译诊断单独保存在 <code>*.build.log</code>，完整运行输出在 <code>*.raw.log</code>；路径位于 <code>tests/build/acceptance/</code>。可用 <code>./lab check --list</code> 查看全部独立用例。</p></div><!-- -->
 <div class="panel panel-success"><div class="panel-heading"><h5 class="panel-title" id="记得更新应用程序列表"><i class="fa fa-lightbulb-o"></i> 记得更新应用程序列表</h5></div><div class="panel-body"><p>如果你希望在镜像中添加一个应用程序, 请记得将它加入到上述Makefile文件的应用程序列表中.</p></div></div>
 <!-- -->
 <div class="panel panel-warning"><div class="panel-heading"><h5 class="panel-title" id="支持sfs的strace"><i class="fa fa-edit"></i> 支持sfs的strace</h5></div><div class="panel-body"><p>由于sfs的特性, 打开同一个文件总是会返回相同的文件描述符.
@@ -378,7 +382,7 @@ GNU/Linux继承自Unix, 也自然继承了这种优秀的特性.
 真实的操作系统还会对<code>lseek</code>操作进行抽象, 我们在Nanos-lite中进行了简化, 就不实现这一抽象了.</p>
 <h3 id="操作系统之上的ioe">操作系统之上的IOE</h3>
 <p>有了VFS, 要把IOE抽象成文件就非常简单了.</p>
-<p>首先当然是来看最简单的输出设备: 串口.
+<div class="exercise-check" id="exercise-check-3.4-1"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa3.fs --case devices</code></pre><p>此项显示设备文件的人工集成验收步骤（MANUAL）。</p></div><p>首先当然是来看最简单的输出设备: 串口.
 在Nanos-lite中, <code>stdout</code>和<code>stderr</code>都会输出到串口.
 之前你可能会通过判断<code>fd</code>是否为<code>1</code>或<code>2</code>, 来决定<code>sys_write()</code>是否写入到串口.
 现在有了VFS, 我们就不需要让系统调用处理函数关心这些特殊文件的情况了:
@@ -482,7 +486,7 @@ Nanos-lite和Navy约定, 屏幕大小的信息通过<code>/proc/dispinfo</code>�
 </ul><p>让Nanos-lite运行<code>navy-apps/tests/bmp-test</code>, 如果实现正确, 你将会看到屏幕上显示Project-N的logo.</p></div></div>
 <!-- -->
 <div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="实现居中的画布"><i class="fa fa-edit"></i> 实现居中的画布</h5></div><div class="panel-body"><p>你可以根据屏幕大小和画布大小, 让NDL将图像绘制到屏幕的中央, 从而获得较好的视觉效果.</p></div></div>
-<div class="panel panel-info" id="incremental-checks"><div class="panel-heading"><h5 class="panel-title">逐项自测</h5></div><div class="panel-body"><p>不必等整个阶段写完。在实验工程根目录执行 <code>./lab check pa3.fs --list</code> 查看独立用例和前提；完成对应功能后，可以先运行 <code>./lab check pa3.fs --case read</code>。测试日志位于 <code>tests/build/acceptance/</code>，完整说明见工程的 <code>docs/testing.md</code>。</p><p>PASS 只代表选中的公开断言通过。需要真实交互或整机配合的项目标为 MANUAL，不会自动判定通过；测试不修改你的实现或架构配置。</p></div></div><footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
+<footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
 
     </div>
     <div class="search-results">

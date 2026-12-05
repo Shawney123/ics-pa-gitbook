@@ -208,7 +208,7 @@
 <h4 id="创建内核线程上下文">创建内核线程上下文</h4>
 <p>答案很简单, 我们只需要在进程的栈上人工创建一个上下文结构,
 使得将来切换的时候可以根据这个结构来正确地恢复上下文即可.</p>
-<p>上文提到, 我们先把操作系统中直接定义的一些测试函数作为程序.
+<div class="exercise-check" id="exercise-check-4.1-0"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa3.cte --case kcontext</code></pre><p>检查入口与参数；需要 CPU/TRM、异常响应、yield 与 kcontext。</p><p>结果日志列出测试输入，失败时显示预期与实际结果。编译诊断单独保存在 <code>*.build.log</code>，完整运行输出在 <code>*.raw.log</code>；路径位于 <code>tests/build/acceptance/</code>。可用 <code>./lab check --list</code> 查看全部独立用例。</p></div><p>上文提到, 我们先把操作系统中直接定义的一些测试函数作为程序.
 <code>yield-os</code>提供了一个测试函数<code>f()</code>,
 我们接下来的任务就是为它创建一个上下文, 然后切换到它来执行.
 这样的执行流有一个专门的名称, 叫"内核线程"(kernel thread).</p>
@@ -304,7 +304,8 @@ AM上的应用(包括OS)只需要调用这些系统级机制, 并实现相应的
 <!-- -->
 <div class="panel panel-warning"><div class="panel-heading"><h5 class="panel-title" id="实现上下文切换2"><i class="fa fa-edit"></i> 实现上下文切换(2)</h5></div><div class="panel-body"><p>根据讲义的上述内容, 修改CTE的<code>kcontext()</code>函数, 使其支持参数<code>arg</code>的传递.</p><p>因为<code>f()</code>中每次输出完信息都会调用<code>yield()</code>, 因此只要我们正确实现内核线程的参数传递,
 就可以观察到<code>yield-os</code>在两个内核线程之间来回切换的现象.</p></div></div>
-<p>在真实的操作系统中, 内核中的很多后台任务, 守护服务和驱动程序都是以内核线程的形式存在的.
+<div class="exercise-check" id="exercise-check-4.1-1"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa4.context --case switch
+./lab check pa4.context --case scheduler</code></pre><p>switch 自动检查 AM 两个上下文交替及局部状态；scheduler 单独给出 Nanos 调度的人工验收步骤。</p></div><p>在真实的操作系统中, 内核中的很多后台任务, 守护服务和驱动程序都是以内核线程的形式存在的.
 如果你执行<code>ps aux</code>, 你就会看到系统中有很多COMMAND中带有中括号的内核线程(例如<code>[kthreadd]</code>).
 而创建和执行它们的原理, 也是和上面的实验内容非常相似(当然具体实现肯定会有所不同).</p>
 <div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="保持kcontext的特性"><i class="fa fa-edit"></i> 保持kcontext()的特性</h5></div><div class="panel-body"><p>AM在定义<code>kcontext()</code>的行为时, 还要求<code>kcontext()</code>只能在栈上放置一个上下文结构,
@@ -802,7 +803,7 @@ lrwxrwxrwx 1 yzh yzh    7 Dec  9 12:12 true -&gt; busybox
 <p>虽然Project-N和真实的Linux系统还有很大的差异,
 但独立完成PA已经可以很大程度上帮助你消除对"程序如何在计算机上运行"的神秘感.</p>
 <div class="panel panel-success"><div class="panel-heading"><h5 class="panel-title" id="温馨提示"><i class="fa fa-lightbulb-o"></i> 温馨提示</h5></div><div class="panel-body"><p>PA4阶段1到此结束.</p></div></div>
-<div class="panel panel-info" id="incremental-checks"><div class="panel-heading"><h5 class="panel-title">逐项自测</h5></div><div class="panel-body"><p>不必等整个阶段写完。在实验工程根目录执行 <code>./lab check pa4.context --list</code> 查看独立用例和前提；完成对应功能后，可以先运行 <code>./lab check pa4.context --case switch</code>。测试日志位于 <code>tests/build/acceptance/</code>，完整说明见工程的 <code>docs/testing.md</code>。</p><p>PASS 只代表选中的公开断言通过。需要真实交互或整机配合的项目标为 MANUAL，不会自动判定通过；测试不修改你的实现或架构配置。</p></div></div><footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
+<footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
 
     </div>
     <div class="search-results">

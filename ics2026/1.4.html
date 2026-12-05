@@ -267,10 +267,12 @@
 <p>单步执行的功能十分简单, 而且框架代码中已经给出了模拟CPU执行方式的函数,
 你只要使用相应的参数去调用它就可以了.
 如果你仍然不知道要怎么做, RTFSC.</p>
-<h3 id="打印寄存器">打印寄存器</h3>
+<div class="exercise-check" id="exercise-check-1.4-0"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa1.debugger --case si
+./lab check pa1.debugger --case si-args</code></pre><p>先检查缺省一步和指定步数，再检查非法参数与溢出。</p><p>结果日志列出测试输入，失败时显示预期与实际结果。编译诊断单独保存在 <code>*.build.log</code>，完整运行输出在 <code>*.raw.log</code>；路径位于 <code>tests/build/acceptance/</code>。可用 <code>./lab check --list</code> 查看全部独立用例。</p></div><h3 id="打印寄存器">打印寄存器</h3>
 <p>打印寄存器就更简单了. 不过既然寄存器的结构是ISA相关的,
 我们希望能为简易调试器屏蔽ISA的差异. 框架代码已经为大家准备了如下的API:</p>
-<pre><code>// nemu/src/isa/$ISA/reg.c
+<div class="exercise-check" id="exercise-check-1.4-1"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa1.debugger --case info-r
+./lab check pa1.debugger --case registers</code></pre><p>前一项检查命令分派；后一项检查所选架构实际显示的寄存器。</p></div><pre><code>// nemu/src/isa/$ISA/reg.c
 void isa_reg_display(void);
 </code></pre><p>执行<code>info r</code>之后, 就调用<code>isa_reg_display()</code>,
 在里面直接通过<code>printf()</code>输出所有寄存器的值即可.
@@ -280,7 +282,8 @@ void isa_reg_display(void);
 <p>扫描内存的实现也不难, 对命令进行解析之后, 先求出表达式的值.
 但你还没有实现表达式求值的功能, 现在可以先实现一个简单的版本:
 规定表达式<code>EXPR</code>中只能是一个十六进制数, 例如</p>
-<pre><code>x 10 0x80000000
+<div class="exercise-check" id="exercise-check-1.4-2"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa1.debugger --case x
+./lab check pa1.debugger --case x-args</code></pre><p>使用两个已知内存字检查输出；地址字面量由夹具提供，不依赖完整表达式求值。</p></div><pre><code>x 10 0x80000000
 </code></pre><p>这样的简化可以让你暂时不必纠缠于表达式求值的细节.
 解析出待扫描内存的起始地址之后, 就可以使用循环将指定长度的内存数据通过十六进制打印出来.
 如果你不知道要怎么输出, 同样的, 你可以参考GDB中的输出.
@@ -301,7 +304,7 @@ void isa_reg_display(void);
 而且能够在必要的时候回退到上一个程序可以运行的版本.</p><p>总之, 只有掌握正确的方法和工具, 才能真正驱散心中对bug的恐惧.</p></div></div>
 <!-- -->
 <div class="panel panel-success"><div class="panel-heading"><h5 class="panel-title" id="温馨提示"><i class="fa fa-flag"></i> 温馨提示</h5></div><div class="panel-body"><p>PA1阶段1到此结束.</p></div></div>
-<div class="panel panel-info" id="incremental-checks"><div class="panel-heading"><h5 class="panel-title">逐项自测</h5></div><div class="panel-body"><p>不必等整个阶段写完。在实验工程根目录执行 <code>./lab check pa1.debugger --list</code> 查看独立用例和前提；完成对应功能后，可以先运行 <code>./lab check pa1.debugger --case si</code>。测试日志位于 <code>tests/build/acceptance/</code>，完整说明见工程的 <code>docs/testing.md</code>。</p><p>PASS 只代表选中的公开断言通过。需要真实交互或整机配合的项目标为 MANUAL，不会自动判定通过；测试不修改你的实现或架构配置。</p></div></div><footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
+<footer class="page-footer-ex"><span class="page-footer-ex-copyright">原讲义：<a href="https://sashimi-yzh.github.io/">Zihao Yu</a> 及文中注明的贡献者；采用<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/cn/">知识共享 署名-非商业性使用-相同方式共享 3.0 中国大陆许可</a>。<a href="https://github.com/NJU-ProjectN/ics-pa-gitbook">来源</a>。本页含编排与工程说明调整。</span></footer></section>
 
     </div>
     <div class="search-results">

@@ -155,7 +155,7 @@
 而解决问题的关键, 就是时钟.
 我们在IOE中早就已经加入了时钟了, 然而这还不能满足我们的需求,
 我们希望时钟能够主动地通知处理器, 而不是被动地等着处理器来访问.</p>
-<p>这样的通知机制, 在计算机中称为硬件中断.
+<div class="exercise-check" id="exercise-check-4.4-0"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa4.preempt --case timer-irq</code></pre><p>先按 MANUAL 步骤验证时钟中断。</p><p>结果日志列出测试输入，失败时显示预期与实际结果。编译诊断单独保存在 <code>*.build.log</code>，完整运行输出在 <code>*.raw.log</code>；路径位于 <code>tests/build/acceptance/</code>。可用 <code>./lab check --list</code> 查看全部独立用例。</p></div><p>这样的通知机制, 在计算机中称为硬件中断.
 硬件中断的实质是一个数字信号, 当设备有事件需要通知CPU的时候,
 就会发出中断信号. 这个信号最终会传到CPU中, 引起CPU的注意.</p>
 <p>第一个问题就是中断信号是怎么传到CPU中的.
@@ -274,7 +274,7 @@ cpu.pc = isa_raise_intr(intr, cpu.pc);
 <h3 id="基于时间片的进程调度">基于时间片的进程调度</h3>
 <p>在抢占多任务操作系统中, 由于时钟中断以固定的速率到来,
 时间被划分成长度均等的时间片, 这样系统就可以进行基于时间片的进程调度了.</p>
-<div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="优先级调度"><i class="fa fa-edit"></i> 优先级调度</h5></div><div class="panel-body"><p>我们可以修改<code>schedule()</code>的代码, 给仙剑奇侠传分配更多的时间片,
+<div class="exercise-check" id="exercise-check-4.4-1"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa4.preempt --case preemption</code></pre><p>不主动 yield 的程序也应持续推进，按 MANUAL 步骤验证。</p></div><div class="panel panel-info"><div class="panel-heading"><h5 class="panel-title" id="优先级调度"><i class="fa fa-edit"></i> 优先级调度</h5></div><div class="panel-body"><p>我们可以修改<code>schedule()</code>的代码, 给仙剑奇侠传分配更多的时间片,
 使得仙剑奇侠传调度若干次, 才让hello内核线程调度1次.
 这是因为hello内核线程做的事情只是不断地输出字符串,
 我们只需要让hello内核线程偶尔进行输出, 以确认它还在运行就可以了.</p></div></div>
@@ -582,7 +582,7 @@ ecall
 <h3 id="栈切换的具体实现">栈切换的具体实现</h3>
 <p>上文讨论的只是概念上的解决方案, 为了在代码中实现内核栈的切换,
 我们还需要把上文中提到的几个概念变量映射到ISA相关的具体实现中.</p>
-<h4 id="mips32">mips32</h4>
+<div class="exercise-check" id="exercise-check-4.4-2"><p>在实验工程根目录执行对应的测试命令：</p><pre><code class="lang-bash">./lab check pa4.preempt --case stacks</code></pre><p>按 MANUAL 步骤检查系统调用与中断交错时的栈和寄存器。</p></div><h4 id="mips32">mips32</h4>
 <p>对内核栈切换的实现来说, mips32是最简单的.
 根据mips32 ABI的约定, 通用寄存器中预留了<code>k0</code>和<code>k1</code>两个寄存器专门给内核使用,
 编译器不会把变量分配到<code>k0</code>或<code>k1</code>中.
