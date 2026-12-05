@@ -150,6 +150,24 @@ for path in sorted(BOOK.glob('*.html')):
                     value = value.replace('因为RT-Thread的代码无需打包提交','用于单独阅读RT-Thread代码')
                     value = value.replace('下载自本人的固定版本框架仓库','使用固定版本源码')
                     setattr(node,attr,value)
+    checks = {
+        '1.3': ('pa1.debugger', 'q'),
+        '1.4': ('pa1.debugger', 'si'),
+        '1.5': ('pa1.expr', 'lexer'),
+        '1.6': ('pa1.watchpoints', 'hex'),
+        '2.2': ('pa2.cpu', 'dummy'),
+        '2.3': ('pa2.klib', 'strlen'),
+        '2.5': ('pa2.ioe', 'timer'),
+        '3.2': ('pa3.cte', 'yield'),
+        '3.3': ('pa3.loader', 'segments'),
+        '3.4': ('pa3.fs', 'read'),
+        '4.1': ('pa4.context', 'switch'),
+    }
+    if stem in checks:
+        for node in list(section.xpath('.//*[@id="incremental-checks"]')):
+            remove(node)
+        stage, case = checks[stem]
+        section.append(fragment(f'<div class="panel panel-info" id="incremental-checks"><div class="panel-heading"><h5 class="panel-title">逐项自测</h5></div><div class="panel-body"><p>不必等整个阶段写完。在实验工程根目录执行 <code>./lab check {stage} --list</code> 查看独立用例和前提；完成对应功能后，可以先运行 <code>./lab check {stage} --case {case}</code>。测试日志位于 <code>tests/build/acceptance/</code>，完整说明见工程的 <code>docs/testing.md</code>。</p><p>PASS 只代表选中的公开断言通过。需要真实交互或整机配合的项目标为 MANUAL，不会自动判定通过；测试不修改你的实现或架构配置。</p></div></div>'))
     section.append(fragment(FOOTER))
     heading = section.xpath('.//h1|.//h2')
     titles[stem] = ' '.join(heading[0].text_content().split()) if heading else stem

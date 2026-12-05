@@ -26,6 +26,31 @@
 ./lab todo pa1.debugger
 ```
 
+## 每完成一个功能就测试
+
+在实验工程根目录使用：
+
+```bash
+./lab check --list                       # 按练习列出测试和依赖
+./lab check pa1.debugger --case si        # 刚完成单步就能测试
+./lab check pa1.expr --case lexer         # 不要求先完成表达式求值
+./lab check pa1.expr --case number
+./lab check pa2.klib --case strlen        # 不要求其它 klib 函数已实现
+./lab check pa2.cpu --case dummy
+```
+
+`--case` 可重复选择多个用例，省略时逐项检查该阶段的默认用例。每个测试单独记录结果，
+失败不会阻止其它选中用例运行。`--list` 不编译、不获取后续项目，也不修改实验代码。
+用 `--json tests/build/result.json` 保存报告，日志在工程的 `tests/build/acceptance/` 下。
+
+PASS 只表示选中的公开断言通过；FAIL 表示功能、输出或执行限时未满足；ERROR 表示获取、配置、
+编译链接或工具条件需要检查；MANUAL 给出这个功能的独立验收步骤，不表示已经通过。
+返回码分别为 0（全通过）、1（有 FAIL）、2（有 ERROR/MANUAL 或选择不合法）。
+
+测试覆盖调试器、表达式、监视点、CPU 客户程序、单个 klib 函数，以及部分 AM、ELF 装载和文件接口。
+真实交互、显示、音频、分页隔离、抢占和完整应用仍按讲义逐项验收。完整用例和覆盖边界见工程的
+`docs/testing.md`；`./lab test` 是工具回归，不能替代实验检查。
+
 具体命令见 [获取代码](0.6.html)。工具检查通过仅说明相应检查项通过，实验完成情况仍需按各节的功能要求验收。
 
 ## 查阅资料
